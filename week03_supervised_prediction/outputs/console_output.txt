@@ -1,0 +1,20 @@
+WEEK 03 — SUPERVISED PREDICTION COMPARISON
+================================================
+Wine dataset: 178 rows, 13 numeric features, 3 wine classes.
+Classification split: development=142, held-out test=36; validation=36.
+Validation accuracy:
+  LogisticRegression: 1.0000
+  KNN_k5: 0.9722
+  SVM_RBF: 0.9722
+Selected on validation: LogisticRegression
+Held-out test accuracy: 0.9722
+
+Synthetic regression: 120 rows; target = 4 + 2.5*x + 1.8*x^2 + Gaussian noise (seed=42).
+Regression development=96, held-out test=24.
+Regression results (sorted by RMSE):
+  PolynomialRegression_degree2: MAE=1.145, RMSE=1.408, R2=0.922
+  LinearRegression: MAE=4.103, RMSE=4.805, R2=0.089
+  DummyRegressor_mean: MAE=4.589, RMSE=5.207, R2=-0.070
+
+Observation: the degree-2 polynomial model can represent the curved x-squared signal; compare its test RMSE/R2 with the straight-line model.
+Scope: teaching datasets only; these scores do not establish performance on a real deployment.
